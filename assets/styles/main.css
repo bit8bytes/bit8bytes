@@ -8,8 +8,23 @@ body {
     margin: 0;
 }
 
+.material-symbols-rounded {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    color: currentColor;
+}
+
+.material-symbols-rounded.material-symbols-rounded--lg {
+    font-size: 56px;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+}
+
+.material-symbols-rounded--primary {
+    color: var(--kern-color-action-default-contextual);
+}
+
 .hero {
     height: calc(100vh - 4.5rem);
+    text-align: center;
 }
 
 mark {
