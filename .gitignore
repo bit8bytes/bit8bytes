@@ -1,0 +1,43 @@
+# Allowlisting gitignore template for StudentOS prevents us
+# from adding various unwanted local files, such as generated
+# files, developer configurations or IDE-specific files etc.
+#
+
+# Ignore everything
+*
+
+# But not these files...
+!/.gitignore
+
+!*.nix
+!flake.lock
+
+!README.md
+!README.*.md
+!LICENSE
+
+!Makefile
+
+!.github/
+!.github/**
+
+!*.html
+!*.css
+!*.js
+
+!*.ttf
+!*.woff2
+
+!*.svg
+
+!*.png
+!*.jpeg
+!*.jpg
+
+!*.txt
+
+!.nojekyll
+!.prettierrc
+
+# ...even if they are in subdirectories
+!*/
