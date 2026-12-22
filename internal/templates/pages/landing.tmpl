@@ -1,7 +1,56 @@
-{{- /* German-only site: English fallback shows same German content. */}} {{ define "lang" }}de{{ end }} {{ define
-"title" }}Schulen digitalisieren. Schritt für Schritt.{{ end }} {{ define "description" }}bit8bytes entwickelt moderne
-Softwarelösungen für die digitale Schulverwaltung in Baden-Württemberg: datenschutzkonform, EVB-IT-fähig und ohne
-Cloud-Abhängigkeit.{{ end }} {{ define "page" }}
+{{ define "lang" }}de{{ end }} {{ define "seo" }}
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://bit8bytes.com/" />
+<meta property="og:title" content="Schulen digitalisieren. Schritt für Schritt." />
+<meta
+  property="og:description"
+  content="bit8bytes entwickelt moderne Softwarelösungen für die digitale Schulverwaltung in Baden-Württemberg: datenschutzkonform, EVB-IT-fähig und ohne Cloud-Abhängigkeit."
+/>
+<meta property="og:locale" content="de_DE" />
+<meta property="og:site_name" content="bit8bytes" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Schulen digitalisieren. Schritt für Schritt." />
+<meta
+  name="twitter:description"
+  content="bit8bytes entwickelt moderne Softwarelösungen für die digitale Schulverwaltung in Baden-Württemberg: datenschutzkonform, EVB-IT-fähig und ohne Cloud-Abhängigkeit."
+/>
+<meta name="twitter:image" content="https://bit8bytes.com/assets/img/bit8bytes-lockup-dark-1200-627-og.png" />
+<meta property="og:image" content="https://bit8bytes.com/assets/img/bit8bytes-lockup-dark-1200-627-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<meta property="og:image:alt" content="bit8bytes – Schulen digitalisieren. Schritt für Schritt." />
+<link rel="canonical" href="https://bit8bytes.com/" />
+<script type="application/ld+json" nonce="{{ .Nonce }}">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "bit8bytes",
+    "url": "https://bit8bytes.com",
+    "email": "hello@bit8bytes.com",
+    "description": "bit8bytes entwickelt moderne Softwarelösungen für die digitale Schulverwaltung in Baden-Württemberg.",
+    "areaServed": {
+      "@type": "State",
+      "name": "Baden-Württemberg"
+    }
+  }
+</script>
+<script type="application/ld+json" nonce="{{ .Nonce }}">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "StudentOS",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Schulübergreifende Verwaltungsplattform für Anmeldung, Zuweisung und Übergabe von Schülerinnen und Schülern in Baden-Württemberg.",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "EUR"
+    }
+  }
+</script>
+{{ end }} {{ define "title" }}Schulen digitalisieren. Schritt für Schritt.{{ end }} {{ define "description" }}bit8bytes
+entwickelt moderne Softwarelösungen für die digitale Schulverwaltung in Baden-Württemberg: datenschutzkonform,
+EVB-IT-fähig und ohne Cloud-Abhängigkeit.{{ end }} {{ define "page" }}
 <main>
   <section class="hero kern-h-screen kern-flex kern-flex-col kern-align-items-center kern-justify-content-center">
     <div class="kern-container">
@@ -365,6 +414,63 @@ Cloud-Abhängigkeit.{{ end }} {{ define "page" }}
       </div>
     </div>
   </section>
+
+  <script type="application/ld+json" nonce="{{ .Nonce }}">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist StudentOS und für wen ist es geeignet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StudentOS ist eine Schulverwaltungssoftware für schulübergreifende Prozesse auf Landkreisebene, entwickelt für die Anforderungen der Schulen in Baden-Württemberg. Sie erweitert bestehende Systeme wie ASV-BW um das, was diese nicht abdecken: Anmeldungen, Zuweisungen und Übergaben zwischen Schulen. Besonders geeignet für Schulträger mit berufsvorbereitenden Bildungsgängen wie AVdual, AV-P und VABO."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist StudentOS über EVB-IT beschaffbar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. StudentOS kann über die EVB-IT-Vertragsmodelle beschafft werden. Damit ist der Vergabeprozess für öffentliche Träger rechtssicher und ohne aufwendige Ausschreibung abbildbar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist StudentOS DSGVO-konform und wo werden Schülerdaten gespeichert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. StudentOS wird im Rechenzentrum des Schulträgers betrieben. Alle Daten werden ausschließlich auf den Systemen des Landkreises verarbeitet, ohne Telemetrie und ohne Abhängigkeit von externen Cloud-Anbietern."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie ist die Lizenzierung von StudentOS aufgebaut?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StudentOS wird als Pauschale pro Modul lizenziert. Der Preis richtet sich nach den gebuchten Modulen, weil jedes Modul eigenständig gepflegt, aktualisiert und betreut wird. So zahlen Schulträger nur für das, was sie tatsächlich nutzen, unabhängig von der Anzahl der Schülerinnen und Schüler oder Schulen im System."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie läuft die Einführung von StudentOS ab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Einführung folgt drei Schritten: Analyse, Entwicklung und Betrieb. In der Analyse erfassen wir die bestehenden Prozesse, berücksichtigen die spezifischen Anforderungen Ihrer Bildungsgänge wie AVdual, AV-P oder VABO und legen gemeinsam fest, was als nächstes digitalisiert wird."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie verhält sich StudentOS zu bestehenden Systemen wie ASV-BW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ASV-BW verwaltet Schülerdaten innerhalb einer einzelnen Schule. Schulübergreifende Prozesse wie Anmeldungen laufen heute noch per Papierformular oder über SuSi Forms. StudentOS übernimmt diese Daten, verarbeitet sie schulübergreifend und bildet Zuweisungen und Übergaben zwischen Schulen ab."
+          }
+        }
+      ]
+    }
+  </script>
 
   <section id="faq">
     <div class="kern-container kern-pt-xl kern-pb-xl">

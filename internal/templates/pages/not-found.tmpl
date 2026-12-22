@@ -1,11 +1,13 @@
-{{ define "title" }}404 - Seite nicht gefunden{{ end }} {{ define "page" }}
+{{ define "title" }}404 - Seite nicht gefunden{{ end }} {{ define "seo" }}
+<meta name="robots" content="noindex" />
+{{ end }} {{ define "page" }}
 <div class="text-center">
   <h2>Seite nicht gefunden</h2>
   <p>Die gesuchte Seite existiert nicht.</p>
   <br />
   <div class="flex gap-2 justify-center">
     <button data-history-back class="btn">Zurück</button>
-    <a href="/orgs" class="btn btn-primary">Startseite</a>
+    <a href="/" class="btn btn-primary">Startseite</a>
   </div>
 </div>
 {{ end }}
