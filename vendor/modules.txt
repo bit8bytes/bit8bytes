@@ -1,3 +1,10 @@
+# github.com/bit8bytes/x v0.2.0
+## explicit; go 1.27.4
+github.com/bit8bytes/x/html
+github.com/bit8bytes/x/httperr
+github.com/bit8bytes/x/nonce
+github.com/bit8bytes/x/tokens
+github.com/bit8bytes/x/trace
 # github.com/klauspost/compress v1.21.0
 ## explicit; go 1.25
 github.com/klauspost/compress

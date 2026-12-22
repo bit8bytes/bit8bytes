@@ -8,19 +8,20 @@ import (
 )
 
 type options struct {
-	Version  bool
 	LogLevel logLevel
 	Port     int
 	TLSMode  string
 }
 
-func parseServeOptions() (*options, error) {
+func parseServerOptions(args []string) (*options, error) {
 	cfg := &options{LogLevel: logLevel{level: slog.LevelError}}
-	flag.Var(&cfg.LogLevel, "log-level", "log level (debug|info|warn|error)")
-	flag.BoolVar(&cfg.Version, "version", false, "print version and exit")
-	flag.IntVar(&cfg.Port, "port", 8080, "port to listen on")
-	flag.StringVar(&cfg.TLSMode, "tls-mode", "off", "TLS mode (off|local)")
-	flag.Parse()
+	fs := flag.NewFlagSet("server", flag.ContinueOnError)
+	fs.Var(&cfg.LogLevel, "log-level", "log level (debug|info|warn|error)")
+	fs.IntVar(&cfg.Port, "port", 8080, "port to listen on")
+	fs.StringVar(&cfg.TLSMode, "tls-mode", "off", "TLS mode (off)")
+	if err := fs.Parse(args); err != nil {
+		return nil, err
+	}
 
 	modes := []string{"off"}
 	if !slices.Contains(modes, cfg.TLSMode) {
@@ -34,6 +35,7 @@ func parseServeOptions() (*options, error) {
 
 	return cfg, nil
 }
+
 
 func validatePort(port int) error {
 	if port < 0 || port > 65535 {

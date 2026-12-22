@@ -23,6 +23,7 @@
 !LICENSE
 
 !Makefile
+!*.mk
 
 !.github/
 !.github/**

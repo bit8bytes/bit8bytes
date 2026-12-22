@@ -1,3 +1,5 @@
+github.com/bit8bytes/x v0.2.0 h1:iVHY5n5qI0LLgY3Gw22I56fjFT0PqNPerF1Kx9B9aN4=
+github.com/bit8bytes/x v0.2.0/go.mod h1:KH2fl95dk+VNO+ELNBHEVzIzbRGvz8Y1TAJfLYr+1t8=
 github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
 github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
 golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=

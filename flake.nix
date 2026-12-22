@@ -1,5 +1,5 @@
 {
-  description = "Gearberg: Self-hostable AV equipment and rental software.";
+  description = "bit8bytes: Modern software solutions for digital school administration.";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
   inputs.nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   outputs =
@@ -26,6 +26,8 @@
       });
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
+
+      nixosModules.www = import ./nixos/module.nix { inherit self; };
 
       # Go binaries and Docker images built with Nix for all supported systems.
       packages = forAllSystems (system: {
