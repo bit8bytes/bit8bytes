@@ -22,7 +22,7 @@ in
       description = "bit8bytes landing page";
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
-        ExecStart = "${self.packages.${pkgs.system}.www}/bin/www --port ${toString cfg.port}";
+        ExecStart = "${self.packages.${pkgs.system}.www}/bin/www server --port ${toString cfg.port}";
         DynamicUser = true;
         Restart = "on-failure";
       };
