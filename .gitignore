@@ -12,6 +12,12 @@
 !*.nix
 !flake.lock
 
+!*.go
+!*.s
+!*.tmpl
+!go.sum
+!go.mod
+
 !README.md
 !README.*.md
 !LICENSE
@@ -38,6 +44,7 @@
 
 !.nojekyll
 !.prettierrc
+!.prettierignore
 
 # ...even if they are in subdirectories
 !*/

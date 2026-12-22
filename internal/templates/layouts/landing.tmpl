@@ -1,0 +1,22 @@
+{{ define "root" }}
+<!DOCTYPE html>
+<html lang="{{ block "lang" . }}de{{ end }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ block "title" . }}bit8bytes{{ end }} – bit8bytes</title>
+    <meta
+      name="description"
+      content="{{ block "description" . }}bit8bytes entwickelt moderne Softwarelösungen für die digitale Schulverwaltung.{{ end }}"
+      />
+    <link rel="icon" type="image/png" href="/assets/img/favicon-48.png" />
+    {{ template "styles" . }}
+    {{ block "seo" . }}{{ end }}
+  </head>
+  <body>
+    {{ template "header" . }}
+    {{ template "page" . }}
+    {{ template "footer" . }}
+  </body>
+</html>
+{{ end }}

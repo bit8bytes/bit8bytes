@@ -1,0 +1,42 @@
+{{ define "footer" }}
+<footer class="kern-container kern-mt-xl kern-pb-lg">
+  <div class="kern-row kern-justify-content-center">
+    <div class="kern-col-sm-12 kern-col-xl-10">
+      <p class="kern-body--small kern-mb-sm">Schulen digitalisieren. Schritt für Schritt.</p>
+      <p class="kern-body--small">&copy; {{ .Year }} bit8bytes GmbH i.G.</p>
+      <ul class="kern-list kern-list--small">
+        <li>
+          <a class="kern-link kern-link--no-visited-state" href="/imprint">Impressum</a>
+        </li>
+        <li>
+          <a class="kern-link kern-link--no-visited-state" href="/privacy">Datenschutz</a>
+        </li>
+        <li>
+          <a
+            class="kern-link kern-link--no-visited-state"
+            href="https://github.com/bit8bytes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+            <span class="kern-icon kern-icon--open-in-new" aria-hidden="true"></span>
+            <span class="kern-sr-only">(öffnet in neuem Tab)</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="kern-link kern-link--no-visited-state"
+            href="https://gitlab.openCode.de/bit8bytes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            openCode
+            <span class="kern-icon kern-icon--open-in-new" aria-hidden="true"></span>
+            <span class="kern-sr-only">(öffnet in neuem Tab)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+{{ end }}

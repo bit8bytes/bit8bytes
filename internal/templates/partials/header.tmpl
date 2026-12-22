@@ -1,0 +1,94 @@
+{{ define "header" }}
+<header class="kern-header kern-header--border-bottom">
+  <div class="kern-stack-md kern-container kern-mt-md">
+    <div class="kern-flex kern-flex-row kern-gap-lg kern-pb-lg">
+      <div class="kern-flex kern-align-items-center">
+        <a href="/" aria-label="Zur Startseite">
+          <img src="/assets/img/bit8bytes-lockup-auto.svg" alt="bit8bytes Logo" class="header-logo" />
+        </a>
+      </div>
+
+      <div class="kern-stack-md kern-flex-auto kern-justify-content-end">
+        <div class="kern-flex kern-gap-md kern-justify-content-end kern-justify-content-between-lg">
+          <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
+            <ul class="kern-navbar">
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="/#principals">
+                  <span class="kern-label">Schulleitungen</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="/#school-boards">
+                  <span class="kern-label">Schulträger</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="/#process">
+                  <span class="kern-label">Vorgehen</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="/#about">
+                  <span class="kern-label">Über uns</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="/#contact">
+                  <span class="kern-label">Kontakt</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="kern-menubar kern-menubar--anchor-header">
+            <div class="kern-menubar__group">
+              <button
+                class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
+                popovertarget="header-menu"
+                aria-label="Menü öffnen oder schließen"
+                aria-expanded="false"
+                aria-controls="header-menu"
+              >
+                <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
+                <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
+              </button>
+
+              <div id="header-menu" popover="auto" class="kern-menubar__panel kern-hidden-lg">
+                <nav aria-label="Mobile Hauptnavigation">
+                  <ul class="kern-navbar kern-navbar--vertical">
+                    <li class="kern-navbar__item">
+                      <a class="kern-navbar__link" href="/#principals">
+                        <span class="kern-label">Schulleitungen</span>
+                      </a>
+                    </li>
+                    <li class="kern-navbar__item">
+                      <a class="kern-navbar__link" href="/#school-boards">
+                        <span class="kern-label">Schulträger</span>
+                      </a>
+                    </li>
+                    <li class="kern-navbar__item">
+                      <a class="kern-navbar__link" href="/#process">
+                        <span class="kern-label">Vorgehen</span>
+                      </a>
+                    </li>
+                    <li class="kern-navbar__item">
+                      <a class="kern-navbar__link" href="/#about">
+                        <span class="kern-label">Über uns</span>
+                      </a>
+                    </li>
+                    <li class="kern-navbar__item">
+                      <a class="kern-navbar__link" href="/#contact">
+                        <span class="kern-label">Kontakt</span>
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+{{ end }}
