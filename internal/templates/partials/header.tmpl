@@ -1,4 +1,6 @@
-{{ define "header" }}
+{{ define "header" }} {{ $isHome := eq .CurrentPath "/" }} {{ $isProduct := eq .CurrentPath "/product" }} {{
+$isOperatingModels := eq .CurrentPath "/operating-models" }} {{ $isFaq := eq .CurrentPath "/faq" }} {{ $isAbout := eq
+.CurrentPath "/about" }}
 <header class="kern-header kern-header--border-bottom">
   <div class="kern-stack-md kern-container kern-mt-md">
     <div class="kern-flex kern-flex-row kern-gap-lg kern-pb-lg">
@@ -13,28 +15,36 @@
           <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
             <ul class="kern-navbar">
               <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/#principals">
-                  <span class="kern-label">Schulleitungen</span>
+                <a class="kern-navbar__link" href="/" aria-current="{{ if $isHome }}page{{ else }}false{{ end }}">
+                  <span class="kern-label">Start</span>
                 </a>
               </li>
               <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/#school-boards">
-                  <span class="kern-label">Schulträger</span>
+                <a
+                  class="kern-navbar__link"
+                  href="/product"
+                  aria-current="{{ if $isProduct }}page{{ else }}false{{ end }}"
+                >
+                  <span class="kern-label">Produkt</span>
                 </a>
               </li>
               <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/#process">
-                  <span class="kern-label">Vorgehen</span>
+                <a
+                  class="kern-navbar__link"
+                  href="/operating-models"
+                  aria-current="{{ if $isOperatingModels }}page{{ else }}false{{ end }}"
+                >
+                  <span class="kern-label">Betriebsmodelle</span>
                 </a>
               </li>
               <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/#about">
+                <a class="kern-navbar__link" href="/faq" aria-current="{{ if $isFaq }}page{{ else }}false{{ end }}">
+                  <span class="kern-label">FAQ</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a class="kern-navbar__link" href="/about" aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}">
                   <span class="kern-label">Über uns</span>
-                </a>
-              </li>
-              <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/#contact">
-                  <span class="kern-label">Kontakt</span>
                 </a>
               </li>
             </ul>
@@ -42,6 +52,14 @@
 
           <div class="kern-menubar kern-menubar--anchor-header">
             <div class="kern-menubar__group">
+              <a
+                class="kern-btn kern-btn--primary kern-hidden kern-flex-lg kern-align-items-center"
+                href="mailto:hello@bit8bytes.com?subject=Demotermin"
+              >
+                <span class="kern-label">Demotermin</span>
+                <span class="kern-icon kern-icon--mail" aria-hidden="true"></span>
+              </a>
+
               <button
                 class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
                 popovertarget="header-menu"
@@ -57,28 +75,44 @@
                 <nav aria-label="Mobile Hauptnavigation">
                   <ul class="kern-navbar kern-navbar--vertical">
                     <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="/#principals">
-                        <span class="kern-label">Schulleitungen</span>
+                      <a class="kern-navbar__link" href="/" aria-current="{{ if $isHome }}page{{ else }}false{{ end }}">
+                        <span class="kern-label">Start</span>
                       </a>
                     </li>
                     <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="/#school-boards">
-                        <span class="kern-label">Schulträger</span>
+                      <a
+                        class="kern-navbar__link"
+                        href="/product"
+                        aria-current="{{ if $isProduct }}page{{ else }}false{{ end }}"
+                      >
+                        <span class="kern-label">Produkt</span>
                       </a>
                     </li>
                     <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="/#process">
-                        <span class="kern-label">Vorgehen</span>
+                      <a
+                        class="kern-navbar__link"
+                        href="/operating-models"
+                        aria-current="{{ if $isOperatingModels }}page{{ else }}false{{ end }}"
+                      >
+                        <span class="kern-label">Betriebsmodelle</span>
                       </a>
                     </li>
                     <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="/#about">
+                      <a
+                        class="kern-navbar__link"
+                        href="/faq"
+                        aria-current="{{ if $isFaq }}page{{ else }}false{{ end }}"
+                      >
+                        <span class="kern-label">FAQ</span>
+                      </a>
+                    </li>
+                    <li class="kern-navbar__item">
+                      <a
+                        class="kern-navbar__link"
+                        href="/about"
+                        aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}"
+                      >
                         <span class="kern-label">Über uns</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="/#contact">
-                        <span class="kern-label">Kontakt</span>
                       </a>
                     </li>
                   </ul>
