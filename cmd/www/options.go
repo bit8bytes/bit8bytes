@@ -20,7 +20,7 @@ func parseServerOptions(args []string) (*options, error) {
 	fs.IntVar(&cfg.Port, "port", 8080, "port to listen on")
 	fs.StringVar(&cfg.TLSMode, "tls-mode", "off", "TLS mode (off)")
 	if err := fs.Parse(args); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("parsing flags: %w", err)
 	}
 
 	modes := []string{"off"}
@@ -35,7 +35,6 @@ func parseServerOptions(args []string) (*options, error) {
 
 	return cfg, nil
 }
-
 
 func validatePort(port int) error {
 	if port < 0 || port > 65535 {
