@@ -36,7 +36,7 @@
 !*.woff2
 
 !*.svg
-
+!*.webp
 !*.png
 !*.jpeg
 !*.jpg
