@@ -53,6 +53,16 @@ body {
     background-repeat: no-repeat;
 }
 
+.hero-bit8bytes {
+    background-image: url('/assets/img/hero-bit8bytes-mobil.svg');
+}
+
+@media (min-width: 768px) {
+    .hero-bit8bytes {
+        background-image: url('/assets/img/hero-bit8bytes.svg');
+    }
+}
+
 mark {
     background-color: transparent;
     background-image: linear-gradient(var(--kern-color-yellow-100), var(--kern-color-yellow-100));
@@ -67,6 +77,13 @@ mark {
     mark {
         background-image: linear-gradient(var(--kern-color-yellow-600), var(--kern-color-yellow-600));
     }
+}
+
+.team-headshot {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .module-link {

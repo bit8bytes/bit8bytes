@@ -1,6 +1,6 @@
-{{ define "header" }} {{ $isHome := eq .CurrentPath "/" }} {{ $isProduct := eq .CurrentPath "/product" }} {{
-$isOperatingModels := eq .CurrentPath "/operating-models" }} {{ $isFaq := eq .CurrentPath "/faq" }} {{ $isAbout := eq
-.CurrentPath "/about" }}
+{{ define "header" }} {{ $isHome := eq .CurrentPath "/" }} {{ $isMission := eq .CurrentPath "/mission" }} {{ $isOffering
+:= eq .CurrentPath "/offering" }} {{ $isAbout := eq .CurrentPath "/about" }} {{ $isCareers := eq .CurrentPath "/careers"
+}}
 <header class="kern-header kern-header--border-bottom">
   <div class="kern-stack-md kern-container kern-mt-md">
     <div class="kern-flex kern-flex-row kern-gap-lg kern-pb-lg">
@@ -22,29 +22,33 @@ $isOperatingModels := eq .CurrentPath "/operating-models" }} {{ $isFaq := eq .Cu
               <li class="kern-navbar__item">
                 <a
                   class="kern-navbar__link"
-                  href="/product"
-                  aria-current="{{ if $isProduct }}page{{ else }}false{{ end }}"
+                  href="/mission"
+                  aria-current="{{ if $isMission }}page{{ else }}false{{ end }}"
                 >
-                  <span class="kern-label">Produkt</span>
+                  <span class="kern-label">Unser Auftrag</span>
                 </a>
               </li>
               <li class="kern-navbar__item">
                 <a
                   class="kern-navbar__link"
-                  href="/operating-models"
-                  aria-current="{{ if $isOperatingModels }}page{{ else }}false{{ end }}"
+                  href="/offering"
+                  aria-current="{{ if $isOffering }}page{{ else }}false{{ end }}"
                 >
-                  <span class="kern-label">Betriebsmodelle</span>
-                </a>
-              </li>
-              <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/faq" aria-current="{{ if $isFaq }}page{{ else }}false{{ end }}">
-                  <span class="kern-label">FAQ</span>
+                  <span class="kern-label">Unser Angebot</span>
                 </a>
               </li>
               <li class="kern-navbar__item">
                 <a class="kern-navbar__link" href="/about" aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}">
-                  <span class="kern-label">Über uns</span>
+                  <span class="kern-label">Wer wir sind</span>
+                </a>
+              </li>
+              <li class="kern-navbar__item">
+                <a
+                  class="kern-navbar__link"
+                  href="/careers"
+                  aria-current="{{ if $isCareers }}page{{ else }}false{{ end }}"
+                >
+                  <span class="kern-label">Karriere</span>
                 </a>
               </li>
             </ul>
@@ -54,9 +58,9 @@ $isOperatingModels := eq .CurrentPath "/operating-models" }} {{ $isFaq := eq .Cu
             <div class="kern-menubar__group">
               <a
                 class="kern-btn kern-btn--primary kern-hidden kern-flex-lg kern-align-items-center"
-                href="mailto:hello@bit8bytes.com?subject=Demotermin"
+                href="mailto:hello@bit8bytes.com"
               >
-                <span class="kern-label">Demotermin</span>
+                <span class="kern-label">Kontakt aufnehmen</span>
                 <span class="kern-icon kern-icon--mail" aria-hidden="true"></span>
               </a>
 
@@ -82,28 +86,19 @@ $isOperatingModels := eq .CurrentPath "/operating-models" }} {{ $isFaq := eq .Cu
                     <li class="kern-navbar__item">
                       <a
                         class="kern-navbar__link"
-                        href="/product"
-                        aria-current="{{ if $isProduct }}page{{ else }}false{{ end }}"
+                        href="/mission"
+                        aria-current="{{ if $isMission }}page{{ else }}false{{ end }}"
                       >
-                        <span class="kern-label">Produkt</span>
+                        <span class="kern-label">Unser Auftrag</span>
                       </a>
                     </li>
                     <li class="kern-navbar__item">
                       <a
                         class="kern-navbar__link"
-                        href="/operating-models"
-                        aria-current="{{ if $isOperatingModels }}page{{ else }}false{{ end }}"
+                        href="/offering"
+                        aria-current="{{ if $isOffering }}page{{ else }}false{{ end }}"
                       >
-                        <span class="kern-label">Betriebsmodelle</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a
-                        class="kern-navbar__link"
-                        href="/faq"
-                        aria-current="{{ if $isFaq }}page{{ else }}false{{ end }}"
-                      >
-                        <span class="kern-label">FAQ</span>
+                        <span class="kern-label">Unser Angebot</span>
                       </a>
                     </li>
                     <li class="kern-navbar__item">
@@ -112,7 +107,16 @@ $isOperatingModels := eq .CurrentPath "/operating-models" }} {{ $isFaq := eq .Cu
                         href="/about"
                         aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}"
                       >
-                        <span class="kern-label">Über uns</span>
+                        <span class="kern-label">Wer wir sind</span>
+                      </a>
+                    </li>
+                    <li class="kern-navbar__item">
+                      <a
+                        class="kern-navbar__link"
+                        href="/careers"
+                        aria-current="{{ if $isCareers }}page{{ else }}false{{ end }}"
+                      >
+                        <span class="kern-label">Karriere</span>
                       </a>
                     </li>
                   </ul>

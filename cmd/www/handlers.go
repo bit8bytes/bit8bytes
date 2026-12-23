@@ -24,8 +24,8 @@ func (app *application) newTemplateData(r *http.Request) templateData {
 	}
 }
 
-func (app *application) getLanding(w http.ResponseWriter, r *http.Request) *httperr.Error {
-	return app.html.Render(w, r, http.StatusOK, "pages/landing.tmpl", app.newTemplateData(r))
+func (app *application) getStart(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/start.tmpl", app.newTemplateData(r))
 }
 
 func (app *application) getImprint(w http.ResponseWriter, r *http.Request) *httperr.Error {
@@ -36,20 +36,20 @@ func (app *application) getPrivacy(w http.ResponseWriter, r *http.Request) *http
 	return app.html.Render(w, r, http.StatusOK, "pages/privacy.tmpl", app.newTemplateData(r))
 }
 
-func (app *application) getProduct(w http.ResponseWriter, r *http.Request) *httperr.Error {
-	return app.html.Render(w, r, http.StatusOK, "pages/product.tmpl", app.newTemplateData(r))
+func (app *application) getMission(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/mission.tmpl", app.newTemplateData(r))
 }
 
-func (app *application) getOperatingModels(w http.ResponseWriter, r *http.Request) *httperr.Error {
-	return app.html.Render(w, r, http.StatusOK, "pages/operating-models.tmpl", app.newTemplateData(r))
-}
-
-func (app *application) getFAQ(w http.ResponseWriter, r *http.Request) *httperr.Error {
-	return app.html.Render(w, r, http.StatusOK, "pages/faq.tmpl", app.newTemplateData(r))
+func (app *application) getOffering(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/offering.tmpl", app.newTemplateData(r))
 }
 
 func (app *application) getAbout(w http.ResponseWriter, r *http.Request) *httperr.Error {
 	return app.html.Render(w, r, http.StatusOK, "pages/about.tmpl", app.newTemplateData(r))
+}
+
+func (app *application) getCareers(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/careers.tmpl", app.newTemplateData(r))
 }
 
 func getRobotsTxt(w http.ResponseWriter, _ *http.Request) {
@@ -69,6 +69,26 @@ func getSitemapXML(w http.ResponseWriter, _ *http.Request) {
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://bit8bytes.com/mission</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bit8bytes.com/offering</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bit8bytes.com/about</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bit8bytes.com/careers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://bit8bytes.com/imprint</loc>
     <changefreq>yearly</changefreq>
     <priority>0.1</priority>
@@ -86,28 +106,17 @@ func getLLMSTxt(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	fmt.Fprintln(w, "# bit8bytes")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "> bit8bytes entwickelt moderne Software für die digitale Schulverwaltung in Baden-Württemberg.")
+	fmt.Fprintln(w, "> bit8bytes entwickelt einfache, sichere Software für Schulen – Open Source, made in Baden-Württemberg.")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "## Produkt: StudentOS")
+	fmt.Fprintln(w, "## Unser Auftrag")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "StudentOS ist eine schulübergreifende Verwaltungsplattform für den vollständigen Lebenszyklus von Schülerinnen und Schülern an berufsvorbereitenden Bildungsgängen. Die Plattform deckt Anmeldung, schulübergreifende Zuweisung und Datenexport nach ASV-BW ab. Sie läuft vollständig Open Source im eigenen Rechenzentrum des Schulträgers – ohne Cloud-Abhängigkeit, ohne Telemetrie.")
+	fmt.Fprintln(w, "Schulen kämpfen täglich mit Prozessen, die zwischen den Systemen fallen. bit8bytes entwickelt Software, die genau dort ansetzt – einfach, schlank, sicher. Kein überladenes Alles-in-einem, sondern ein System, das wächst, wenn Schulen es brauchen.")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "Unterstützte Bildungsgänge: AVdual, AV-P, VABO.")
+	fmt.Fprintln(w, "## Unser Angebot")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "- [StudentOS – Produktübersicht](https://bit8bytes.com/product): Module und Funktionsumfang")
-	fmt.Fprintln(w, "- [Betriebsmodelle](https://bit8bytes.com/operating-models): Enterprise- und Open-Source-Optionen für Schulträger")
+	fmt.Fprintln(w, "Software und Service aus einer Hand. Schulträger zahlen eine feste Monatspauschale pro Modul – unabhängig von der Schüleranzahl. Keine US-Cloud, kein Vendor-Lock-in. Die Software läuft im Rechenzentrum des Schulträgers.")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "## Beschaffung")
-	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "StudentOS ist über EVB-IT-Verträge (Dienstleistung, Erstellung, Pflege S) beschaffbar. Damit ist der Vergabeprozess für öffentliche Träger rechtssicher und ohne aufwendige Ausschreibung abbildbar.")
-	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "## Lizenzierung")
-	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "Feste Pflegepauschale pro Modul. Keine nutzerabhängigen oder schulabhängigen Kosten. Kein Vendor-Lock-in.")
-	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "## Datenschutz & Betrieb")
-	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "Alle Schülerdaten werden ausschließlich auf den Systemen des Schulträgers verarbeitet. DSGVO-konform, ohne Abhängigkeit von US-Cloud-Anbietern.")
+	fmt.Fprintln(w, "Unser Produkt StudentOS bringt schulübergreifende Prozesse auf eine verlässliche digitale Grundlage.")
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "## Kontakt")
 	fmt.Fprintln(w, "")
@@ -115,9 +124,11 @@ func getLLMSTxt(w http.ResponseWriter, _ *http.Request) {
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "## Weitere Seiten")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "- [Startseite](https://bit8bytes.com/): Überblick über bit8bytes und StudentOS")
-	fmt.Fprintln(w, "- [FAQ](https://bit8bytes.com/faq): Häufige Fragen zu AVdual, VABO, AV-P und StudentOS")
-	fmt.Fprintln(w, "- [Über uns](https://bit8bytes.com/about): Team, Modell und Vorgehen")
+	fmt.Fprintln(w, "- [Startseite](https://bit8bytes.com/): Überblick über bit8bytes")
+	fmt.Fprintln(w, "- [Unser Auftrag](https://bit8bytes.com/mission): Warum wir existieren und was uns antreibt")
+	fmt.Fprintln(w, "- [Unser Angebot](https://bit8bytes.com/offering): Modell, Vorgehen und StudentOS")
+	fmt.Fprintln(w, "- [Wer wir sind](https://bit8bytes.com/about): Team und Hintergrund")
+	fmt.Fprintln(w, "- [Karriere](https://bit8bytes.com/careers): Mitarbeiten bei bit8bytes")
 	fmt.Fprintln(w, "- [Impressum](https://bit8bytes.com/imprint)")
 	fmt.Fprintln(w, "- [Datenschutzerklärung](https://bit8bytes.com/privacy)")
 }

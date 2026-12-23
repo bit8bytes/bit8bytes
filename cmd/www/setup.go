@@ -49,13 +49,13 @@ func parseTemplates() (*template.Template, map[string]*template.Template, error)
 	}
 
 	appPages := []page{
-		{file: "pages/landing.tmpl", layout: layouts.Landing},
+		{file: "pages/start.tmpl", layout: layouts.Landing},
 		{file: "pages/imprint.tmpl", layout: layouts.Landing},
 		{file: "pages/privacy.tmpl", layout: layouts.Landing},
-		{file: "pages/product.tmpl", layout: layouts.Landing},
-		{file: "pages/operating-models.tmpl", layout: layouts.Landing},
-		{file: "pages/faq.tmpl", layout: layouts.Landing},
+		{file: "pages/mission.tmpl", layout: layouts.Landing},
+		{file: "pages/offering.tmpl", layout: layouts.Landing},
 		{file: "pages/about.tmpl", layout: layouts.Landing},
+		{file: "pages/careers.tmpl", layout: layouts.Landing},
 		{file: "pages/not-found.tmpl", layout: layouts.Center},
 		{file: "pages/error.tmpl", layout: layouts.Center},
 	}
