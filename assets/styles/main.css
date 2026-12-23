@@ -37,6 +37,15 @@ body {
     max-height: 32px;
 }
 
+.text-center {
+    text-align: center;
+}
+
+.product-layers-img {
+    max-width: 320px;
+    width: 100%;
+}
+
 .hero {
     background-image: url('/assets/img/hero-bg.svg');
     background-size: cover;
@@ -58,4 +67,15 @@ mark {
     mark {
         background-image: linear-gradient(var(--kern-color-yellow-600), var(--kern-color-yellow-600));
     }
+}
+
+.module-link {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 0.5rem;
+    transition: background-color 0.15s ease;
+}
+
+.module-link:hover {
+    background-color: var(--kern-color-layout-background-level-2);
 }

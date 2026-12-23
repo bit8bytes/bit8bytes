@@ -1,3 +1,4 @@
+// Package main is the entry point for the bit8bytes web server.
 package main
 
 import (
@@ -10,14 +11,16 @@ import (
 )
 
 type templateData struct {
-	Nonce nonce.Nonce
-	Year  int
+	Nonce       nonce.Nonce
+	Year        int
+	CurrentPath string
 }
 
 func (app *application) newTemplateData(r *http.Request) templateData {
 	return templateData{
-		Nonce: nonce.From(r.Context()),
-		Year:  time.Now().Year(),
+		Nonce:       nonce.From(r.Context()),
+		Year:        time.Now().Year(),
+		CurrentPath: r.URL.Path,
 	}
 }
 
@@ -33,13 +36,29 @@ func (app *application) getPrivacy(w http.ResponseWriter, r *http.Request) *http
 	return app.html.Render(w, r, http.StatusOK, "pages/privacy.tmpl", app.newTemplateData(r))
 }
 
+func (app *application) getProduct(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/product.tmpl", app.newTemplateData(r))
+}
+
+func (app *application) getOperatingModels(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/operating-models.tmpl", app.newTemplateData(r))
+}
+
+func (app *application) getFAQ(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/faq.tmpl", app.newTemplateData(r))
+}
+
+func (app *application) getAbout(w http.ResponseWriter, r *http.Request) *httperr.Error {
+	return app.html.Render(w, r, http.StatusOK, "pages/about.tmpl", app.newTemplateData(r))
+}
+
 func getRobotsTxt(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	_, _ = fmt.Fprint(w, "User-agent: *\nAllow: /\n\nSitemap: https://bit8bytes.com/sitemap.xml\n")
 }
 
-func getSitemapXml(w http.ResponseWriter, _ *http.Request) {
+func getSitemapXML(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	_, _ = fmt.Fprint(w, `<?xml version="1.0" encoding="UTF-8"?>
@@ -62,7 +81,7 @@ func getSitemapXml(w http.ResponseWriter, _ *http.Request) {
 </urlset>`)
 }
 
-func getLlmsTxt(w http.ResponseWriter, _ *http.Request) {
+func getLLMSTxt(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=86400")
 	fmt.Fprintln(w, "# bit8bytes")
@@ -74,6 +93,9 @@ func getLlmsTxt(w http.ResponseWriter, _ *http.Request) {
 	fmt.Fprintln(w, "StudentOS ist eine schulübergreifende Verwaltungsplattform für den vollständigen Lebenszyklus von Schülerinnen und Schülern an berufsvorbereitenden Bildungsgängen. Die Plattform deckt Anmeldung, schulübergreifende Zuweisung und Datenexport nach ASV-BW ab. Sie läuft vollständig Open Source im eigenen Rechenzentrum des Schulträgers – ohne Cloud-Abhängigkeit, ohne Telemetrie.")
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "Unterstützte Bildungsgänge: AVdual, AV-P, VABO.")
+	fmt.Fprintln(w, "")
+	fmt.Fprintln(w, "- [StudentOS – Produktübersicht](https://bit8bytes.com/product): Module und Funktionsumfang")
+	fmt.Fprintln(w, "- [Betriebsmodelle](https://bit8bytes.com/operating-models): Enterprise- und Open-Source-Optionen für Schulträger")
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "## Beschaffung")
 	fmt.Fprintln(w, "")
@@ -89,11 +111,13 @@ func getLlmsTxt(w http.ResponseWriter, _ *http.Request) {
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "## Kontakt")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "hello@bit8bytes.com")
+	fmt.Fprintln(w, "[hello@bit8bytes.com](mailto:hello@bit8bytes.com)")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "## Seiten")
+	fmt.Fprintln(w, "## Weitere Seiten")
 	fmt.Fprintln(w, "")
-	fmt.Fprintln(w, "- Startseite: https://bit8bytes.com/")
-	fmt.Fprintln(w, "- Impressum: https://bit8bytes.com/imprint")
-	fmt.Fprintln(w, "- Datenschutz: https://bit8bytes.com/privacy")
+	fmt.Fprintln(w, "- [Startseite](https://bit8bytes.com/): Überblick über bit8bytes und StudentOS")
+	fmt.Fprintln(w, "- [FAQ](https://bit8bytes.com/faq): Häufige Fragen zu AVdual, VABO, AV-P und StudentOS")
+	fmt.Fprintln(w, "- [Über uns](https://bit8bytes.com/about): Team, Modell und Vorgehen")
+	fmt.Fprintln(w, "- [Impressum](https://bit8bytes.com/imprint)")
+	fmt.Fprintln(w, "- [Datenschutzerklärung](https://bit8bytes.com/privacy)")
 }
