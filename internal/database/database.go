@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"uuid"
 
 	"github.com/pressly/goose/v3"
 )
@@ -91,6 +92,26 @@ func NullString(v *string) sql.NullString {
 		return sql.NullString{}
 	}
 	return sql.NullString{String: *v, Valid: true}
+}
+
+// NullUUID converts a *uuid.UUID to sql.NullString.
+func NullUUID(v *uuid.UUID) sql.NullString {
+	if v == nil {
+		return sql.NullString{}
+	}
+	return sql.NullString{String: v.String(), Valid: true}
+}
+
+// UUID converts a sql.NullString to *uuid.UUID, or nil if not valid.
+func UUID(s sql.NullString) (*uuid.UUID, error) {
+	if !s.Valid {
+		return nil, nil
+	}
+	id, err := uuid.Parse(s.String)
+	if err != nil {
+		return nil, fmt.Errorf("parse uuid: %w", err)
+	}
+	return &id, nil
 }
 
 // Float64 returns a pointer to the float64 value of f, or nil if not valid.

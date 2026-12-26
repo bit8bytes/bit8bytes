@@ -15,7 +15,7 @@ import (
 	sqlite3 "modernc.org/sqlite/lib"
 )
 
-// Migrate applies all pending SQLite migrations from migrations to db.
+// Up applies all pending SQLite migrations from migrations to db.
 // migrations must contain a "sqlite" subdirectory with the migration files.
 func Up(ctx context.Context, db *sql.DB, migrations fs.FS) (int64, error) {
 	sub, err := fs.Sub(migrations, "sqlite")
