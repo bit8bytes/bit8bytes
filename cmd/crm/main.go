@@ -84,7 +84,6 @@ func runServer(args []string) error {
 
 	html := htmlpkg.New(htmlpkg.Options{
 		Logger: log,
-		Block:  "root",
 		Cache:  cache,
 	})
 

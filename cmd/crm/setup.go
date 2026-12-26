@@ -13,7 +13,6 @@ import (
 
 	"github.com/bit8bytes/bit8bytes/internal/client"
 	"github.com/bit8bytes/bit8bytes/internal/crm"
-	"github.com/bit8bytes/bit8bytes/internal/database"
 	"github.com/bit8bytes/bit8bytes/internal/organization"
 	htmlpkg "github.com/bit8bytes/x/html"
 )
@@ -86,12 +85,12 @@ func parseTemplates() (map[string]*template.Template, error) {
 }
 
 func setupDatabase(ctx context.Context, dsn string) (*sql.DB, error) {
-	db, err := database.New(ctx, dsn)
+	db, err := newDB(ctx, dsn)
 	if err != nil {
 		return nil, fmt.Errorf("open database: %w", err)
 	}
 
-	if _, err := database.Up(ctx, db, crm.Migrations); err != nil {
+	if _, err := migrateDB(ctx, db, crm.Migrations); err != nil {
 		_ = db.Close()
 		return nil, fmt.Errorf("migrate: %w", err)
 	}
