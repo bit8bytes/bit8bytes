@@ -1,3 +1,0 @@
-# Go template expressions inside HTML attributes break the HTML parser
-internal/templates/layouts/landing.tmpl
-internal/templates/layouts/root.tmpl

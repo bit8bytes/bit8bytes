@@ -1,0 +1,6 @@
+{
+  "profile": "golang",
+  "max_line_length": 120,
+  "indent": 2,
+  "preserve_leading_space": false
+}
