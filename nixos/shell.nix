@@ -6,8 +6,10 @@ pkgs.mkShellNoCC {
     git
     go
     reflex
-    prettier
+    djlint
     golangci-lint
+    goose
+    sqlc
   ];
   shellHook = ''
     echo "Welcome to the dev shell! All required tools are available."
