@@ -26,10 +26,14 @@ var (
 	ErrLimitExceeded = errors.New("entry limit exceeded")
 )
 
-// up applies all pending migrations from migrations to db and returns
+// NormalizeError maps driver-specific errors to package-level sentinels.
+// It is set by each driver's init function. The default is a passthrough.
+var NormalizeError func(error) error = func(err error) error { return err }
+
+// Migrate applies all pending migrations from migrations to db and returns
 // the resulting schema version. migrations must already be scoped to the
 // driver-specific subdirectory. dialect is the goose SQL dialect to use.
-func up(ctx context.Context, db *sql.DB, migrations fs.FS, dialect string) (version int64, err error) {
+func Migrate(ctx context.Context, db *sql.DB, migrations fs.FS, dialect string) (version int64, err error) {
 	goose.SetBaseFS(migrations)
 	goose.SetLogger(goose.NopLogger())
 
