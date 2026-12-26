@@ -3,8 +3,6 @@ module github.com/bit8bytes/bit8bytes
 go 1.27.4
 
 require (
-	github.com/alexedwards/scs/sqlite3store v0.0.0-20261119174900-ed2e92329119
-	github.com/alexedwards/scs/v2 v2.9.0
 	github.com/bit8bytes/x v0.2.0
 	github.com/klauspost/compress v1.21.0
 	github.com/pressly/goose/v3 v3.30.2
