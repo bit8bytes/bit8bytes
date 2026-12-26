@@ -28,7 +28,7 @@ var (
 
 // NormalizeError maps driver-specific errors to package-level sentinels.
 // It is set by each driver's init function. The default is a passthrough.
-var NormalizeError func(error) error = func(err error) error { return err }
+var NormalizeError = func(err error) error { return err }
 
 // Migrate applies all pending migrations from migrations to db and returns
 // the resulting schema version. migrations must already be scoped to the

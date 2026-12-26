@@ -1,3 +1,4 @@
+// Package sqlite provides a SQLite driver implementation using modernc.org/sqlite.
 package sqlite
 
 import (
@@ -25,7 +26,11 @@ func Up(ctx context.Context, db *sql.DB, migrations fs.FS) (int64, error) {
 	if err != nil {
 		return 0, fmt.Errorf("could not scope migrations to sqlite: %w", err)
 	}
-	return database.Migrate(ctx, db, sub, "sqlite")
+	version, err := database.Migrate(ctx, db, sub, "sqlite")
+	if err != nil {
+		return 0, fmt.Errorf("sqlite migration: %w", err)
+	}
+	return version, nil
 }
 
 // Option configures the connection pool applied by [New].
