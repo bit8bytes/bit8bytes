@@ -46,6 +46,7 @@
 
 !*.txt
 
+!sqlc.*.yml
 !.djlintrc
 !.golangci.yml
 
