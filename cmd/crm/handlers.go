@@ -1,11 +1,36 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
+
+	"github.com/bit8bytes/bit8bytes/internal/client"
+	"github.com/bit8bytes/bit8bytes/internal/organization"
+	htmlpkg "github.com/bit8bytes/x/html"
+	"github.com/bit8bytes/x/nonce"
 )
 
-func (app *application) getIndex(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	fmt.Fprint(w, "CRM")
+type handlers struct {
+	client       *clientHandlers
+	organization *organizationHandlers
+}
+
+type clientHandlers struct {
+	client       *client.Service
+	organization *organization.Service
+	html         *htmlpkg.HTML
+}
+
+type organizationHandlers struct {
+	organization *organization.Service
+	html         *htmlpkg.HTML
+}
+
+type baseData struct {
+	Nonce nonce.Nonce
+}
+
+func newBaseTemplateData(r *http.Request) baseData {
+	return baseData{
+		Nonce: nonce.From(r.Context()),
+	}
 }

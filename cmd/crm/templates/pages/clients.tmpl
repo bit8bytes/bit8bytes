@@ -1,0 +1,34 @@
+{{ define "title" }}Clients{{ end }} {{ define "page" }}
+<nav>
+  <a href="/clients/new">Add client</a>
+</nav>
+<article>
+  <h1>Clients</h1>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Phone</th>
+        <th scope="col">Stage</th>
+        <th scope="col">Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Clients }}
+        <tr>
+          <td><a href="/clients/{{ .ID }}">{{ .FirstName }} {{ .LastName }}</a></td>
+          <td>{{ with .Email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</td>
+          <td>{{ with .Phone }}<a href="tel:{{ . }}">{{ . }}</a>{{ end }}</td>
+          <td>{{ .StageName }}</td>
+          <td>{{ .DaysSinceUpdate }}d ago</td>
+        </tr>
+      {{ else }}
+        <tr>
+          <td colspan="5">No clients yet.</td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</article>
+{{ end }}

@@ -11,6 +11,7 @@ type options struct {
 	LogLevel logLevel
 	Port     int
 	TLSMode  string
+	DSN      string
 }
 
 func parseServerOptions(args []string) (*options, error) {
@@ -19,6 +20,7 @@ func parseServerOptions(args []string) (*options, error) {
 	fs.Var(&cfg.LogLevel, "log-level", "log level (debug|info|warn|error)")
 	fs.IntVar(&cfg.Port, "port", 8080, "port to listen on")
 	fs.StringVar(&cfg.TLSMode, "tls-mode", "off", "TLS mode (off)")
+	fs.StringVar(&cfg.DSN, "db-dsn", dsnDefault, dsnUsage)
 	if err := fs.Parse(args); err != nil {
 		return nil, fmt.Errorf("parsing flags: %w", err)
 	}

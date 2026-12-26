@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"runtime/debug"
 
+	"github.com/bit8bytes/x/nonce"
 	"github.com/bit8bytes/x/tokens"
 	"github.com/bit8bytes/x/trace"
 )
@@ -14,6 +15,13 @@ import (
 func withTrace(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ctx := trace.NewContext(r.Context(), tokens.New(8).Hex())
+		next.ServeHTTP(w, r.WithContext(ctx))
+	})
+}
+
+func withNonce(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		ctx := nonce.NewContext(r.Context(), tokens.New(16).Hex())
 		next.ServeHTTP(w, r.WithContext(ctx))
 	})
 }
@@ -100,13 +108,18 @@ func withSecurityHeaders(next http.Handler) http.Handler {
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("X-XSS-Protection", "0")
 		w.Header().Set("Strict-Transport-Security", "max-age=31536000;")
-		w.Header().Set("Content-Security-Policy",
+
+		n := nonce.From(r.Context())
+		w.Header().Set("Content-Security-Policy", fmt.Sprintf(
 			"default-src 'none'; "+
+				"script-src 'nonce-%s'; "+
+				"style-src 'nonce-%s'; "+
 				"img-src 'self' data:; "+
 				"form-action 'self'; "+
 				"frame-ancestors 'none'; "+
 				"base-uri 'self';",
-		)
+			n, n,
+		))
 		next.ServeHTTP(w, r)
 	})
 }

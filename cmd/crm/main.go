@@ -1,3 +1,4 @@
+// Package main is the CRM server.
 package main
 
 import (
@@ -7,16 +8,18 @@ import (
 	"fmt"
 	"log"
 	"log/slog"
-	"net/url"
 	"os"
 	"os/signal"
-	"strings"
 	"syscall"
+
+	htmlpkg "github.com/bit8bytes/x/html"
 )
 
 type application struct {
 	logger  *slog.Logger
 	options *options
+	html    *htmlpkg.HTML
+	handler handlers
 }
 
 func main() {
@@ -68,35 +71,31 @@ func runServer(args []string) error {
 
 	log := setupLogger(options.LogLevel.Level())
 
+	db, err := setupDatabase(ctx, options.DSN)
+	if err != nil {
+		return fmt.Errorf("setup database: %w", err)
+	}
+	defer func() { _ = db.Close() }()
+
+	cache, err := parseTemplates()
+	if err != nil {
+		return fmt.Errorf("load templates: %w", err)
+	}
+
+	html := htmlpkg.New(htmlpkg.Options{
+		Logger: log,
+		Block:  "root",
+		Cache:  cache,
+	})
+
+	handler := setupHandler(db, html)
+
 	app := &application{
 		logger:  log,
 		options: options,
+		html:    html,
+		handler: handler,
 	}
 
 	return app.serve(ctx)
-}
-
-// buildDSN validates dsn, converts it to a file: URI if needed, and appends
-// per-connection PRAGMA query parameters suited for the CRM.
-// Only ":memory:" and "file:"-prefixed DSNs are accepted.
-func buildDSN(dsn string) (string, error) {
-	if dsn != ":memory:" && !strings.HasPrefix(dsn, "file:") {
-		return "", fmt.Errorf("sqlite DSN must be ':memory:' or start with 'file:', got %q", dsn)
-	}
-
-	base := dsn
-	if dsn == ":memory:" {
-		base = "file::memory:"
-	}
-
-	params := url.Values{}
-	params.Add("_pragma", "journal_mode(WAL)")
-	params.Add("_pragma", "foreign_keys(ON)")
-	params.Add("_pragma", "busy_timeout(5000)")
-	params.Add("_pragma", "cell_size_check(ON)")
-	params.Add("_pragma", "trusted_schema(OFF)")
-	params.Add("_pragma", "secure_delete(FAST)")
-	params.Add("_pragma", "synchronous(NORMAL)")
-
-	return base + "?" + params.Encode(), nil
 }
