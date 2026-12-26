@@ -1,132 +1,121 @@
 {{ define "header" }} {{ $isHome := eq .CurrentPath "/" }} {{ $isMission := eq .CurrentPath "/mission" }} {{ $isOffering
-:= eq .CurrentPath "/offering" }} {{ $isAbout := eq .CurrentPath "/about" }} {{ $isCareers := eq .CurrentPath "/careers"
-}}
-<header class="kern-header kern-header--border-bottom">
-  <div class="kern-stack-md kern-container kern-mt-md">
-    <div class="kern-flex kern-flex-row kern-gap-lg kern-pb-lg">
-      <div class="kern-flex kern-align-items-center">
-        <a href="/" aria-label="Zur Startseite">
-          <img src="/assets/img/bit8bytes-lockup-auto.svg" alt="bit8bytes Logo" class="header-logo" />
-        </a>
-      </div>
-
-      <div class="kern-stack-md kern-flex-auto kern-justify-content-end">
-        <div class="kern-flex kern-gap-md kern-justify-content-end kern-justify-content-between-lg">
-          <nav class="kern-flex kern-hidden kern-flex-lg" aria-label="Hauptnavigation">
-            <ul class="kern-navbar">
-              <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/" aria-current="{{ if $isHome }}page{{ else }}false{{ end }}">
-                  <span class="kern-label">Start</span>
-                </a>
-              </li>
-              <li class="kern-navbar__item">
-                <a
-                  class="kern-navbar__link"
-                  href="/mission"
-                  aria-current="{{ if $isMission }}page{{ else }}false{{ end }}"
-                >
-                  <span class="kern-label">Unser Auftrag</span>
-                </a>
-              </li>
-              <li class="kern-navbar__item">
-                <a
-                  class="kern-navbar__link"
-                  href="/offering"
-                  aria-current="{{ if $isOffering }}page{{ else }}false{{ end }}"
-                >
-                  <span class="kern-label">Unser Angebot</span>
-                </a>
-              </li>
-              <li class="kern-navbar__item">
-                <a class="kern-navbar__link" href="/about" aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}">
-                  <span class="kern-label">Wer wir sind</span>
-                </a>
-              </li>
-              <li class="kern-navbar__item">
-                <a
-                  class="kern-navbar__link"
-                  href="/careers"
-                  aria-current="{{ if $isCareers }}page{{ else }}false{{ end }}"
-                >
-                  <span class="kern-label">Karriere</span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          <div class="kern-menubar kern-menubar--anchor-header">
-            <div class="kern-menubar__group">
-              <a
-                class="kern-btn kern-btn--primary kern-hidden kern-flex-lg kern-align-items-center"
-                href="mailto:hello@bit8bytes.com"
-              >
-                <span class="kern-label">Kontakt aufnehmen</span>
-                <span class="kern-icon kern-icon--mail" aria-hidden="true"></span>
-              </a>
-
-              <button
-                class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
-                popovertarget="header-menu"
-                aria-label="Menü öffnen oder schließen"
-                aria-expanded="false"
-                aria-controls="header-menu"
-              >
-                <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
-                <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
-              </button>
-
-              <div id="header-menu" popover="auto" class="kern-menubar__panel kern-hidden-lg">
-                <nav aria-label="Mobile Hauptnavigation">
-                  <ul class="kern-navbar kern-navbar--vertical">
-                    <li class="kern-navbar__item">
-                      <a class="kern-navbar__link" href="/" aria-current="{{ if $isHome }}page{{ else }}false{{ end }}">
-                        <span class="kern-label">Start</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a
-                        class="kern-navbar__link"
-                        href="/mission"
-                        aria-current="{{ if $isMission }}page{{ else }}false{{ end }}"
-                      >
-                        <span class="kern-label">Unser Auftrag</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a
-                        class="kern-navbar__link"
-                        href="/offering"
-                        aria-current="{{ if $isOffering }}page{{ else }}false{{ end }}"
-                      >
-                        <span class="kern-label">Unser Angebot</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a
-                        class="kern-navbar__link"
-                        href="/about"
-                        aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}"
-                      >
-                        <span class="kern-label">Wer wir sind</span>
-                      </a>
-                    </li>
-                    <li class="kern-navbar__item">
-                      <a
-                        class="kern-navbar__link"
-                        href="/careers"
-                        aria-current="{{ if $isCareers }}page{{ else }}false{{ end }}"
-                      >
-                        <span class="kern-label">Karriere</span>
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
-              </div>
-            </div>
-          </div>
+  := eq .CurrentPath "/offering" }} {{ $isAbout := eq .CurrentPath "/about" }} {{ $isCareers := eq .CurrentPath "/careers"
+  }}
+  <header class="kern-header kern-header--border-bottom">
+    <div class="kern-stack-md kern-container kern-mt-md">
+      <div class="kern-flex kern-flex-row kern-gap-lg kern-pb-lg">
+        <div class="kern-flex kern-align-items-center">
+          <a href="/" aria-label="Zur Startseite">
+            <img src="/assets/img/bit8bytes-lockup-auto.svg"
+                 alt="bit8bytes Logo"
+                 class="header-logo" />
+          </a>
         </div>
-      </div>
-    </div>
+        <div class="kern-stack-md kern-flex-auto kern-justify-content-end">
+          <div class="kern-flex kern-gap-md kern-justify-content-end kern-justify-content-between-lg">
+            <nav class="kern-flex kern-hidden kern-flex-lg"
+                 aria-label="Hauptnavigation">
+              <ul class="kern-navbar">
+                <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/"
+   aria-current="{{ if $isHome }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Start</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/mission"
+   aria-current="{{ if $isMission }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Unser Auftrag</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/offering"
+   aria-current="{{ if $isOffering }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Unser Angebot</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/about"
+   aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Wer wir sind</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/careers"
+   aria-current="{{ if $isCareers }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Karriere</span>
+  </a>
+  </li>
+  </ul>
+  </nav>
+  <div class="kern-menubar kern-menubar--anchor-header">
+    <div class="kern-menubar__group">
+      <a class="kern-btn kern-btn--primary kern-hidden kern-flex-lg kern-align-items-center"
+         href="mailto:hello@bit8bytes.com">
+        <span class="kern-label">Kontakt aufnehmen</span>
+        <span class="kern-icon kern-icon--mail" aria-hidden="true"></span>
+      </a>
+      <button class="kern-btn kern-btn--tertiary kern-hidden-lg kern-menubar__trigger"
+              popovertarget="header-menu"
+              aria-label="Menü öffnen oder schließen"
+              aria-expanded="false"
+              aria-controls="header-menu">
+        <span class="kern-icon kern-icon--dehaze" aria-hidden="true"></span>
+        <span class="kern-icon kern-icon--close" aria-hidden="true"></span>
+      </button>
+      <div id="header-menu"
+           popover="auto"
+           class="kern-menubar__panel kern-hidden-lg">
+        <nav aria-label="Mobile Hauptnavigation">
+          <ul class="kern-navbar kern-navbar--vertical">
+            <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/"
+   aria-current="{{ if $isHome }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Start</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/mission"
+   aria-current="{{ if $isMission }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Unser Auftrag</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/offering"
+   aria-current="{{ if $isOffering }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Unser Angebot</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/about"
+   aria-current="{{ if $isAbout }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Wer wir sind</span>
+  </a>
+  </li>
+  <li class="kern-navbar__item">
+<a class="kern-navbar__link"
+   href="/careers"
+   aria-current="{{ if $isCareers }}page{{ else }}false{{ end }}">
+    <span class="kern-label">Karriere</span>
+  </a>
+  </li>
+  </ul>
+  </nav>
   </div>
-</header>
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+  </header>
 {{ end }}
