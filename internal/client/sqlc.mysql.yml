@@ -1,0 +1,21 @@
+version: "2"
+sql:
+  - engine: "mysql"
+    queries: "queries/clients.sql"
+    schema: "../crm/migrations/mysql/"
+    gen:
+      go:
+        package: "clients"
+        out: "queries/gen/clients"
+        emit_interface: true
+        omit_unused_structs: true
+
+  - engine: "mysql"
+    queries: "queries/stages.mysql.sql"
+    schema: "../crm/migrations/mysql/"
+    gen:
+      go:
+        package: "stages"
+        out: "queries/gen/stages"
+        emit_interface: true
+        omit_unused_structs: true
