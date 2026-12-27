@@ -55,6 +55,8 @@ body {
 
 .hero-bit8bytes {
     background-image: url('/assets/img/hero-bit8bytes-mobil.svg');
+    background-size: cover;
+    background-position: center;
 }
 
 @media (min-width: 768px) {
