@@ -11,9 +11,9 @@ import (
 type Querier interface {
 	Delete(ctx context.Context, id string) error
 	Get(ctx context.Context, id string) (Client, error)
-	Insert(ctx context.Context, arg InsertParams) (Client, error)
+	Insert(ctx context.Context, arg InsertParams) error
 	List(ctx context.Context) ([]ListRow, error)
-	Update(ctx context.Context, arg UpdateParams) (Client, error)
+	Update(ctx context.Context, arg UpdateParams) error
 }
 
 var _ Querier = (*Queries)(nil)

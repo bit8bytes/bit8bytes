@@ -26,8 +26,9 @@ func NewRepo(db *sql.DB) *Repository {
 // Insert inserts a new client record and returns it.
 func (r *Repository) Insert(ctx context.Context, c Client) (Client, error) {
 	now := time.Now().Unix()
-	row, err := r.q.Insert(ctx, genclients.InsertParams{
-		ID:             uuid.New().String(),
+	id := uuid.New()
+	if err := r.q.Insert(ctx, genclients.InsertParams{
+		ID:             id.String(),
 		FirstName:      c.FirstName,
 		MiddleName:     database.NullString(c.MiddleName),
 		LastName:       c.LastName,
@@ -38,11 +39,10 @@ func (r *Repository) Insert(ctx context.Context, c Client) (Client, error) {
 		Notes:          database.NullString(c.Notes),
 		CreatedAt:      now,
 		UpdatedAt:      now,
-	})
-	if err != nil {
+	}); err != nil {
 		return Client{}, fmt.Errorf("insert client: %w", database.NormalizeError(err))
 	}
-	return fromRow(row)
+	return r.Get(ctx, id)
 }
 
 // Get returns the client with the given id, or database.ErrNotFound.
@@ -88,7 +88,7 @@ func (r *Repository) List(ctx context.Context) ([]WithStage, error) {
 
 // Update updates a client record and returns it.
 func (r *Repository) Update(ctx context.Context, c Client) (Client, error) {
-	row, err := r.q.Update(ctx, genclients.UpdateParams{
+	if err := r.q.Update(ctx, genclients.UpdateParams{
 		ID:             c.ID.String(),
 		FirstName:      c.FirstName,
 		MiddleName:     database.NullString(c.MiddleName),
@@ -99,14 +99,10 @@ func (r *Repository) Update(ctx context.Context, c Client) (Client, error) {
 		StageID:        c.StageID.String(),
 		Notes:          database.NullString(c.Notes),
 		UpdatedAt:      time.Now().Unix(),
-	})
-	if errors.Is(err, sql.ErrNoRows) {
-		return Client{}, database.ErrNotFound
-	}
-	if err != nil {
+	}); err != nil {
 		return Client{}, fmt.Errorf("update client: %w", database.NormalizeError(err))
 	}
-	return fromRow(row)
+	return r.Get(ctx, c.ID)
 }
 
 // Delete removes the client with the given id.

@@ -1,7 +1,6 @@
--- name: Insert :one
+-- name: Insert :exec
 INSERT INTO clients (id, first_name, middle_name, last_name, email, phone, organization_id, stage_id, notes, created_at, updated_at)
-VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-RETURNING *;
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 -- name: Get :one
 SELECT * FROM clients WHERE id = ? LIMIT 1;
@@ -15,7 +14,7 @@ FROM clients
 JOIN stages ON clients.stage_id = stages.id
 ORDER BY clients.created_at DESC;
 
--- name: Update :one
+-- name: Update :exec
 UPDATE clients
 SET first_name      = ?,
     middle_name     = ?,
@@ -26,8 +25,7 @@ SET first_name      = ?,
     stage_id        = ?,
     notes           = ?,
     updated_at      = ?
-WHERE id = ?
-RETURNING *;
+WHERE id = ?;
 
 -- name: Delete :exec
 DELETE FROM clients WHERE id = ?;

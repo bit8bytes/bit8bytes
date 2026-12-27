@@ -11,9 +11,9 @@ import (
 type Querier interface {
 	DeleteOrganization(ctx context.Context, id string) error
 	GetOrganization(ctx context.Context, id string) (Organization, error)
-	InsertOrganization(ctx context.Context, arg InsertOrganizationParams) (Organization, error)
+	InsertOrganization(ctx context.Context, arg InsertOrganizationParams) error
 	ListOrganizations(ctx context.Context) ([]Organization, error)
-	UpdateOrganization(ctx context.Context, arg UpdateOrganizationParams) (Organization, error)
+	UpdateOrganization(ctx context.Context, arg UpdateOrganizationParams) error
 }
 
 var _ Querier = (*Queries)(nil)

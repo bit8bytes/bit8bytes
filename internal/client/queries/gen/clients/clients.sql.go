@@ -42,10 +42,9 @@ func (q *Queries) Get(ctx context.Context, id string) (Client, error) {
 	return i, err
 }
 
-const insert = `-- name: Insert :one
+const insert = `-- name: Insert :exec
 INSERT INTO clients (id, first_name, middle_name, last_name, email, phone, organization_id, stage_id, notes, created_at, updated_at)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-RETURNING id, first_name, middle_name, last_name, email, phone, organization_id, stage_id, notes, created_at, updated_at
 `
 
 type InsertParams struct {
@@ -62,8 +61,8 @@ type InsertParams struct {
 	UpdatedAt      int64
 }
 
-func (q *Queries) Insert(ctx context.Context, arg InsertParams) (Client, error) {
-	row := q.db.QueryRowContext(ctx, insert,
+func (q *Queries) Insert(ctx context.Context, arg InsertParams) error {
+	_, err := q.db.ExecContext(ctx, insert,
 		arg.ID,
 		arg.FirstName,
 		arg.MiddleName,
@@ -76,21 +75,7 @@ func (q *Queries) Insert(ctx context.Context, arg InsertParams) (Client, error) 
 		arg.CreatedAt,
 		arg.UpdatedAt,
 	)
-	var i Client
-	err := row.Scan(
-		&i.ID,
-		&i.FirstName,
-		&i.MiddleName,
-		&i.LastName,
-		&i.Email,
-		&i.Phone,
-		&i.OrganizationID,
-		&i.StageID,
-		&i.Notes,
-		&i.CreatedAt,
-		&i.UpdatedAt,
-	)
-	return i, err
+	return err
 }
 
 const list = `-- name: List :many
@@ -154,7 +139,7 @@ func (q *Queries) List(ctx context.Context) ([]ListRow, error) {
 	return items, nil
 }
 
-const update = `-- name: Update :one
+const update = `-- name: Update :exec
 UPDATE clients
 SET first_name      = ?,
     middle_name     = ?,
@@ -166,7 +151,6 @@ SET first_name      = ?,
     notes           = ?,
     updated_at      = ?
 WHERE id = ?
-RETURNING id, first_name, middle_name, last_name, email, phone, organization_id, stage_id, notes, created_at, updated_at
 `
 
 type UpdateParams struct {
@@ -182,8 +166,8 @@ type UpdateParams struct {
 	ID             string
 }
 
-func (q *Queries) Update(ctx context.Context, arg UpdateParams) (Client, error) {
-	row := q.db.QueryRowContext(ctx, update,
+func (q *Queries) Update(ctx context.Context, arg UpdateParams) error {
+	_, err := q.db.ExecContext(ctx, update,
 		arg.FirstName,
 		arg.MiddleName,
 		arg.LastName,
@@ -195,19 +179,5 @@ func (q *Queries) Update(ctx context.Context, arg UpdateParams) (Client, error) 
 		arg.UpdatedAt,
 		arg.ID,
 	)
-	var i Client
-	err := row.Scan(
-		&i.ID,
-		&i.FirstName,
-		&i.MiddleName,
-		&i.LastName,
-		&i.Email,
-		&i.Phone,
-		&i.OrganizationID,
-		&i.StageID,
-		&i.Notes,
-		&i.CreatedAt,
-		&i.UpdatedAt,
-	)
-	return i, err
+	return err
 }

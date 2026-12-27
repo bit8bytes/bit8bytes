@@ -36,10 +36,9 @@ func (q *Queries) GetOrganization(ctx context.Context, id string) (Organization,
 	return i, err
 }
 
-const insertOrganization = `-- name: InsertOrganization :one
+const insertOrganization = `-- name: InsertOrganization :exec
 INSERT INTO organizations (id, name, parent_id, created_at, updated_at)
 VALUES (?, ?, ?, ?, ?)
-RETURNING id, name, parent_id, created_at, updated_at
 `
 
 type InsertOrganizationParams struct {
@@ -50,23 +49,15 @@ type InsertOrganizationParams struct {
 	UpdatedAt int64
 }
 
-func (q *Queries) InsertOrganization(ctx context.Context, arg InsertOrganizationParams) (Organization, error) {
-	row := q.db.QueryRowContext(ctx, insertOrganization,
+func (q *Queries) InsertOrganization(ctx context.Context, arg InsertOrganizationParams) error {
+	_, err := q.db.ExecContext(ctx, insertOrganization,
 		arg.ID,
 		arg.Name,
 		arg.ParentID,
 		arg.CreatedAt,
 		arg.UpdatedAt,
 	)
-	var i Organization
-	err := row.Scan(
-		&i.ID,
-		&i.Name,
-		&i.ParentID,
-		&i.CreatedAt,
-		&i.UpdatedAt,
-	)
-	return i, err
+	return err
 }
 
 const listOrganizations = `-- name: ListOrganizations :many
@@ -102,13 +93,12 @@ func (q *Queries) ListOrganizations(ctx context.Context) ([]Organization, error)
 	return items, nil
 }
 
-const updateOrganization = `-- name: UpdateOrganization :one
+const updateOrganization = `-- name: UpdateOrganization :exec
 UPDATE organizations
 SET name       = ?,
     parent_id  = ?,
     updated_at = ?
 WHERE id = ?
-RETURNING id, name, parent_id, created_at, updated_at
 `
 
 type UpdateOrganizationParams struct {
@@ -118,20 +108,12 @@ type UpdateOrganizationParams struct {
 	ID        string
 }
 
-func (q *Queries) UpdateOrganization(ctx context.Context, arg UpdateOrganizationParams) (Organization, error) {
-	row := q.db.QueryRowContext(ctx, updateOrganization,
+func (q *Queries) UpdateOrganization(ctx context.Context, arg UpdateOrganizationParams) error {
+	_, err := q.db.ExecContext(ctx, updateOrganization,
 		arg.Name,
 		arg.ParentID,
 		arg.UpdatedAt,
 		arg.ID,
 	)
-	var i Organization
-	err := row.Scan(
-		&i.ID,
-		&i.Name,
-		&i.ParentID,
-		&i.CreatedAt,
-		&i.UpdatedAt,
-	)
-	return i, err
+	return err
 }

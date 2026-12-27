@@ -19,7 +19,7 @@ func SeedStages(ctx context.Context, db *sql.DB) error {
 	}
 	q := stages.New(db)
 	for _, s := range defaultStages {
-		if _, err := q.UpsertStage(ctx, s); err != nil {
+		if err := q.UpsertStage(ctx, s); err != nil {
 			return fmt.Errorf("seed stage %q: %w", s.Name, err)
 		}
 	}

@@ -25,17 +25,17 @@ func NewRepo(db *sql.DB) *Repository {
 // Insert inserts a new organization record and returns it.
 func (r *Repository) Insert(ctx context.Context, o Organization) (Organization, error) {
 	now := time.Now().Unix()
-	row, err := r.q.InsertOrganization(ctx, genorgs.InsertOrganizationParams{
-		ID:        uuid.New().String(),
+	id := uuid.New()
+	if err := r.q.InsertOrganization(ctx, genorgs.InsertOrganizationParams{
+		ID:        id.String(),
 		Name:      o.Name,
 		ParentID:  toNullString(o.ParentID),
 		CreatedAt: now,
 		UpdatedAt: now,
-	})
-	if err != nil {
+	}); err != nil {
 		return Organization{}, fmt.Errorf("insert organization: %w", database.NormalizeError(err))
 	}
-	return fromRow(row)
+	return r.Get(ctx, id)
 }
 
 // Get returns the organization with the given id, or database.ErrNotFound.
@@ -69,19 +69,15 @@ func (r *Repository) List(ctx context.Context) ([]Organization, error) {
 
 // Update updates an organization record and returns it.
 func (r *Repository) Update(ctx context.Context, o Organization) (Organization, error) {
-	row, err := r.q.UpdateOrganization(ctx, genorgs.UpdateOrganizationParams{
+	if err := r.q.UpdateOrganization(ctx, genorgs.UpdateOrganizationParams{
 		ID:        o.ID.String(),
 		Name:      o.Name,
 		ParentID:  toNullString(o.ParentID),
 		UpdatedAt: time.Now().Unix(),
-	})
-	if errors.Is(err, sql.ErrNoRows) {
-		return Organization{}, database.ErrNotFound
-	}
-	if err != nil {
+	}); err != nil {
 		return Organization{}, fmt.Errorf("update organization: %w", database.NormalizeError(err))
 	}
-	return fromRow(row)
+	return r.Get(ctx, o.ID)
 }
 
 // Delete removes the organization with the given id.

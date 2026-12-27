@@ -10,7 +10,7 @@ import (
 
 type Querier interface {
 	ListStages(ctx context.Context) ([]Stage, error)
-	UpsertStage(ctx context.Context, arg UpsertStageParams) (Stage, error)
+	UpsertStage(ctx context.Context, arg UpsertStageParams) error
 }
 
 var _ Querier = (*Queries)(nil)

@@ -36,10 +36,9 @@ func (q *Queries) ListStages(ctx context.Context) ([]Stage, error) {
 	return items, nil
 }
 
-const upsertStage = `-- name: UpsertStage :one
+const upsertStage = `-- name: UpsertStage :exec
 INSERT INTO stages (id, name, position) VALUES (?, ?, ?)
 ON CONFLICT(name) DO UPDATE SET position = excluded.position
-RETURNING id, name, position
 `
 
 type UpsertStageParams struct {
@@ -48,9 +47,7 @@ type UpsertStageParams struct {
 	Position int64
 }
 
-func (q *Queries) UpsertStage(ctx context.Context, arg UpsertStageParams) (Stage, error) {
-	row := q.db.QueryRowContext(ctx, upsertStage, arg.ID, arg.Name, arg.Position)
-	var i Stage
-	err := row.Scan(&i.ID, &i.Name, &i.Position)
-	return i, err
+func (q *Queries) UpsertStage(ctx context.Context, arg UpsertStageParams) error {
+	_, err := q.db.ExecContext(ctx, upsertStage, arg.ID, arg.Name, arg.Position)
+	return err
 }

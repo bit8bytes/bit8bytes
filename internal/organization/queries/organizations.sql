@@ -1,7 +1,6 @@
--- name: InsertOrganization :one
+-- name: InsertOrganization :exec
 INSERT INTO organizations (id, name, parent_id, created_at, updated_at)
-VALUES (?, ?, ?, ?, ?)
-RETURNING *;
+VALUES (?, ?, ?, ?, ?);
 
 -- name: GetOrganization :one
 SELECT id, name, parent_id, created_at, updated_at FROM organizations WHERE id = ? LIMIT 1;
@@ -9,13 +8,12 @@ SELECT id, name, parent_id, created_at, updated_at FROM organizations WHERE id =
 -- name: ListOrganizations :many
 SELECT id, name, parent_id, created_at, updated_at FROM organizations ORDER BY name ASC;
 
--- name: UpdateOrganization :one
+-- name: UpdateOrganization :exec
 UPDATE organizations
 SET name       = ?,
     parent_id  = ?,
     updated_at = ?
-WHERE id = ?
-RETURNING *;
+WHERE id = ?;
 
 -- name: DeleteOrganization :exec
 DELETE FROM organizations WHERE id = ?;
