@@ -50,5 +50,7 @@
 !.djlintrc
 !.golangci.yml
 
+!scripts/*.sh
+
 # ...even if they are in subdirectories
 !*/

@@ -10,6 +10,7 @@ pkgs.mkShellNoCC {
     golangci-lint
     goose
     sqlc
+    mariadb
   ];
   shellHook = ''
     echo "Welcome to the dev shell! All required tools are available."

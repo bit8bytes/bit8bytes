@@ -1,13 +1,17 @@
-## gen/sqlc/client: generate source code from SQL for client
-.PHONY: gen/sqlc/client
-gen/sqlc/client:
+## gen/sqlc/sqlite: generate SQLite source code from SQL for all packages
+.PHONY: gen/sqlc/sqlite
+gen/sqlc/sqlite:
+	rm -rf internal/client/queries/gen internal/organization/queries/gen
 	sqlc generate -f internal/client/sqlc.sqlite.yml
-
-## gen/sqlc/organization: generate source code from SQL for organization
-.PHONY: gen/sqlc/organization
-gen/sqlc/organization:
 	sqlc generate -f internal/organization/sqlc.sqlite.yml
 
-## gen/sqlc: generate source code from SQL for all packages
+## gen/sqlc/mysql: generate MySQL source code from SQL for all packages
+.PHONY: gen/sqlc/mysql
+gen/sqlc/mysql:
+	rm -rf internal/client/queries/gen internal/organization/queries/gen
+	sqlc generate -f internal/client/sqlc.mysql.yml
+	sqlc generate -f internal/organization/sqlc.mysql.yml
+
+## gen/sqlc: generate source code from SQL (defaults to sqlite)
 .PHONY: gen/sqlc
-gen/sqlc: gen/sqlc/client gen/sqlc/organization
+gen/sqlc: gen/sqlc/sqlite
