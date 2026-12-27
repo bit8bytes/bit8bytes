@@ -1,20 +1,26 @@
 package main
 
 import (
+	"embed"
 	"fmt"
 	"html/template"
 	"io/fs"
 	"log"
 	"log/slog"
 	"path/filepath"
-
-	"github.com/bit8bytes/bit8bytes/internal/templates"
-	"github.com/bit8bytes/bit8bytes/internal/templates/layouts"
 )
+
+//go:embed templates
+var embedFS embed.FS
+
+type layout struct {
+	File     string
+	Partials string
+}
 
 type page struct {
 	file   string
-	layout layouts.Layout
+	layout layout
 }
 
 func setupLogger(l slog.Level) *slog.Logger {
@@ -43,26 +49,34 @@ func templateFuncs() template.FuncMap {
 }
 
 func parseTemplates() (*template.Template, map[string]*template.Template, error) {
-	base, err := template.New("root").Funcs(templateFuncs()).ParseFS(templates.EmbedFS, "layouts/root.tmpl", "components/*.tmpl")
+	layoutLanding := layout{File: "layouts/landing.tmpl", Partials: "partials/*.tmpl"}
+	layoutCenter := layout{File: "layouts/center.tmpl"}
+
+	tmplFS, err := fs.Sub(embedFS, "templates")
+	if err != nil {
+		return nil, nil, fmt.Errorf("sub fs: %w", err)
+	}
+
+	base, err := template.New("root").Funcs(templateFuncs()).ParseFS(tmplFS, "layouts/root.tmpl", "components/*.tmpl")
 	if err != nil {
 		return nil, nil, fmt.Errorf("base template: %w", err)
 	}
 
 	appPages := []page{
-		{file: "pages/start.tmpl", layout: layouts.Landing},
-		{file: "pages/imprint.tmpl", layout: layouts.Landing},
-		{file: "pages/privacy.tmpl", layout: layouts.Landing},
-		{file: "pages/mission.tmpl", layout: layouts.Landing},
-		{file: "pages/offering.tmpl", layout: layouts.Landing},
-		{file: "pages/about.tmpl", layout: layouts.Landing},
-		{file: "pages/careers.tmpl", layout: layouts.Landing},
-		{file: "pages/not-found.tmpl", layout: layouts.Center},
-		{file: "pages/error.tmpl", layout: layouts.Center},
+		{file: "pages/start.tmpl", layout: layoutLanding},
+		{file: "pages/imprint.tmpl", layout: layoutLanding},
+		{file: "pages/privacy.tmpl", layout: layoutLanding},
+		{file: "pages/mission.tmpl", layout: layoutLanding},
+		{file: "pages/offering.tmpl", layout: layoutLanding},
+		{file: "pages/about.tmpl", layout: layoutLanding},
+		{file: "pages/careers.tmpl", layout: layoutLanding},
+		{file: "pages/not-found.tmpl", layout: layoutCenter},
+		{file: "pages/error.tmpl", layout: layoutCenter},
 	}
 
 	tmpls := make(map[string]*template.Template, len(appPages))
 	for _, p := range appPages {
-		t, err := pageTemplate(templates.EmbedFS, base, p)
+		t, err := pageTemplate(tmplFS, base, p)
 		if err != nil {
 			return nil, nil, fmt.Errorf("page template %s: %w", p.file, err)
 		}

@@ -20,7 +20,7 @@
       # Local development shell with all required tools.
       # Use `nix develop` to open the dev shell.
       devShells = forAllSystems (system: {
-        default = import ./nixos/shells/dev.nix {
+        default = import ./nixos/shell.nix {
           pkgs = nixpkgs-unstable.legacyPackages.${system};
         };
       });
@@ -32,6 +32,10 @@
       # Go binaries and Docker images built with Nix for all supported systems.
       packages = forAllSystems (system: {
         www = import ./nixos/www.nix {
+          buildpkgs = nixpkgs-unstable.legacyPackages.${system};
+          version = self.rev or self.dirtyRev or "dev";
+        };
+        crm = import ./nixos/crm.nix {
           buildpkgs = nixpkgs-unstable.legacyPackages.${system};
           version = self.rev or self.dirtyRev or "dev";
         };

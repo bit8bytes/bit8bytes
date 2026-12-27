@@ -18,8 +18,11 @@
 !go.sum
 !go.mod
 
+!*.sql
+
 !README.md
 !README.*.md
+!*.ERD.md
 !LICENSE
 
 !Makefile
@@ -43,9 +46,11 @@
 
 !*.txt
 
-!.nojekyll
-!.prettierrc
-!.prettierignore
+!sqlc.*.yml
+!.djlintrc
+!.golangci.yml
+
+!scripts/*.sh
 
 # ...even if they are in subdirectories
 !*/

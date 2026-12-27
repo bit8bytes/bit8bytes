@@ -1,21 +1,16 @@
 ## lint: run linters
 .PHONY: lint
 lint:
+	golangci-lint run ./...
+
+## lint/fix: run linters and apply fixes
+.PHONY: lint/fix
+lint/fix:
 	golangci-lint run --fix ./...
 
-## test: run tests
-.PHONY: test
-test:
-	go test -shuffle=on -short -vet=off -race -timeout 15s -covermode=atomic -coverprofile=/tmp/profile.out ./...
-
-## fix: run go fix
-.PHONY: fix
-fix:
-	go fix ./...
-
-## verify: run tests, linters, and verify dependencies
+## verify: run linters, tests, and verify dependencies
 .PHONY: verify
-verify: fix lint test
+verify: lint test
 	go mod verify
 
 ## nix/check: check if the Nix build works

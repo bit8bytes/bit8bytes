@@ -1,0 +1,47 @@
+version: "2"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+    - gofumpt
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - prealloc
+    - govet
+    - gosec
+    - godot
+    - cyclop
+    - ineffassign
+    - staticcheck
+    - unused
+    - gocritic
+    - misspell
+    - noctx
+    - nilerr
+    - revive
+    - wrapcheck
+    - bodyclose
+    - sqlclosecheck
+    - rowserrcheck
+  settings:
+    cyclop:
+      max-complexity: 20
+    errcheck:
+      exclude-functions:
+        - fmt.Fprintln
+        - fmt.Fprintf
+        - fmt.Fprint
+    gosec:
+      excludes:
+        - G104  # Unhandled errors (errcheck handles this better)
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  exclusions:
+    paths:
+      - internal/api/gen

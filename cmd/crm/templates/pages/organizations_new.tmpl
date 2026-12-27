@@ -1,0 +1,32 @@
+{{ define "title" }}New Organization{{ end }} {{ define "page" }}
+<nav>
+  <a href="/organizations">Organizations</a>
+</nav>
+<article>
+  <h1>New Organization</h1>
+  <form method="POST" action="/organizations">
+    <fieldset>
+      <legend>Details</legend>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" value="{{ .Form.Name }}" required />
+      {{ with index .Form.Errors "name" }}
+        <span role="alert">{{ . }}</span>
+      {{ end }}
+      <label for="parent_id">Parent organization</label>
+      <select id="parent_id" name="parent_id">
+        <option value="">— none —</option>
+        {{ range .Organizations }}
+          <option value="{{ .ID }}"
+                  {{ if eq (print .ID) $.Form.ParentID }}
+                  selected{{ end }}>{{ .Name }}</option>
+        {{ end }}
+      </select>
+      {{ with index .Form.Errors "parent_id" }}
+        <span role="alert">{{ . }}</span>
+      {{ end }}
+    </fieldset>
+    <button type="submit">Create organization</button>
+    <a href="/organizations">Cancel</a>
+  </form>
+</article>
+{{ end }}

@@ -1,0 +1,21 @@
+version: "2"
+sql:
+  - engine: "sqlite"
+    queries: "queries/clients.sql"
+    schema: "../crm/migrations/sqlite/"
+    gen:
+      go:
+        package: "clients"
+        out: "queries/gen/clients"
+        emit_interface: true
+        omit_unused_structs: true
+
+  - engine: "sqlite"
+    queries: "queries/stages.sql"
+    schema: "../crm/migrations/sqlite/"
+    gen:
+      go:
+        package: "stages"
+        out: "queries/gen/stages"
+        emit_interface: true
+        omit_unused_structs: true

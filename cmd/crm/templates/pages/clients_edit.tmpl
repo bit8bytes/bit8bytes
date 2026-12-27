@@ -1,0 +1,89 @@
+{{ define "title" }}Edit {{ .Client.FirstName }} {{ .Client.LastName }}{{ end }} {{ define "page" }}
+<nav>
+  <a href="/clients">Clients</a>
+</nav>
+<article>
+  <h1>Edit {{ .Client.FirstName }} {{ .Client.LastName }}</h1>
+  <form method="POST" action="/clients/{{ .Client.ID }}">
+    <fieldset>
+      <legend>Personal details</legend>
+      <label for="first_name">First name</label>
+      <input type="text"
+             id="first_name"
+             name="first_name"
+             value="{{ .Form.FirstName }}"
+             autocomplete="given-name"
+             required />
+      {{ with index .Form.Errors "first_name" }}
+        <span role="alert">{{ . }}</span>
+      {{ end }}
+      <label for="middle_name">Middle name</label>
+      <input type="text"
+             id="middle_name"
+             name="middle_name"
+             value="{{ .Form.MiddleName }}" />
+      <label for="last_name">Last name</label>
+      <input type="text"
+             id="last_name"
+             name="last_name"
+             value="{{ .Form.LastName }}"
+             required />
+      {{ with index .Form.Errors "last_name" }}
+        <span role="alert">{{ . }}</span>
+      {{ end }}
+      <label for="email">Email</label>
+      <input type="email"
+             id="email"
+             name="email"
+             value="{{ .Form.Email }}"
+             autocomplete="email" />
+      <label for="phone">Phone</label>
+      <input type="tel"
+             id="phone"
+             name="phone"
+             value="{{ .Form.Phone }}"
+             autocomplete="tel" />
+    </fieldset>
+    <fieldset>
+      <legend>CRM details</legend>
+      <label for="organization_id">Organization</label>
+      <select id="organization_id" name="organization_id">
+        <option value="">— none —</option>
+        {{ range .Organizations }} {{ if eq (printf "%s" .ID) $.Form.OrganizationID }}
+          <option value="{{ .ID }}" selected>{{ .Name }}</option>
+        {{ else }}
+          <option value="{{ .ID }}">{{ .Name }}</option>
+        {{ end }} {{ end }}
+      </select>
+      <label for="stage_id">Stage</label>
+      <select id="stage_id" name="stage_id" required>
+        <option value="">— select —</option>
+        {{ range .Stages }} {{ if eq (printf "%s" .ID) $.Form.StageID }}
+          <option value="{{ .ID }}" selected>{{ .Name }}</option>
+        {{ else }}
+          <option value="{{ .ID }}">{{ .Name }}</option>
+        {{ end }} {{ end }}
+      </select>
+      {{ with index .Form.Errors "stage_id" }}
+        <span role="alert">{{ . }}</span>
+      {{ end }}
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes">{{ .Form.Notes }}</textarea>
+    </fieldset>
+    <button type="submit">Save changes</button>
+    <a href="/clients/{{ .Client.ID }}">Cancel</a>
+  </form>
+  <form id="delete-form"
+        method="POST"
+        action="/clients/{{ .Client.ID }}/delete">
+    <button type="submit">Delete</button>
+  </form>
+  <script nonce="{{ .Nonce }}">
+    document.getElementById('delete-form').addEventListener('submit', function(e) {
+      if (!confirm('Delete {{ .Client.FirstName }} {{ .Client.LastName }}? This cannot be undone.')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</article>
+{{ end }}

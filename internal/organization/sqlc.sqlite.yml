@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: "sqlite"
+    queries: "queries/organizations.sql"
+    schema: "../crm/migrations/sqlite/"
+    gen:
+      go:
+        package: "organizations"
+        out: "queries/gen/organizations"
+        emit_interface: true
+        omit_unused_structs: true

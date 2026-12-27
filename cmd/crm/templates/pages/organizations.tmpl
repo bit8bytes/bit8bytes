@@ -1,0 +1,26 @@
+{{ define "title" }}Organizations{{ end }} {{ define "page" }}
+<nav>
+  <a href="/organizations/new">Add organization</a>
+</nav>
+<article>
+  <h1>Organizations</h1>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{ range .Organizations }}
+        <tr>
+          <td><a href="/organizations/{{ .ID }}">{{ .Name }}</a></td>
+        </tr>
+      {{ else }}
+        <tr>
+          <td colspan="1">No organizations yet.</td>
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</article>
+{{ end }}

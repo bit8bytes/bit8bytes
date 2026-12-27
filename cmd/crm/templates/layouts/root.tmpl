@@ -1,0 +1,15 @@
+{{ define "root" }}
+  <!DOCTYPE html>
+  <html lang="de">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>{{ block "title" . }}CRM{{ end }} – bit8bytes CRM</title>
+      <meta name="color-scheme" content="light dark" />
+      <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
+            nonce="{{ .Nonce }}" />
+    </head>
+    <body class="container">{{ template "body" . }}</body>
+  </html>
+{{ end }}

@@ -11,6 +11,9 @@ help:
 confirm:
 	@echo 'Are you sure? [y/N] ' && read ans && [ $${ans:-N} = y ]
 
-include mk/dev.mk
+include mk/run.mk
 include mk/build.mk
 include mk/verify.mk
+include mk/gen.mk
+include mk/fmt.mk
+include mk/test.mk

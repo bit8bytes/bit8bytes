@@ -1,0 +1,44 @@
+{{ define "title" }}Edit {{ .Organization.Name }}{{ end }} {{ define "page" }}
+<nav>
+  <a href="/organizations">Organizations</a>
+</nav>
+<article>
+  <h1>Edit {{ .Organization.Name }}</h1>
+  <form method="POST" action="/organizations/{{ .Organization.ID }}">
+    <fieldset>
+      <legend>Details</legend>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" value="{{ .Form.Name }}" required />
+      {{ with index .Form.Errors "name" }}
+        <span role="alert">{{ . }}</span>
+      {{ end }}
+      <label for="parent_id">Parent organization</label>
+      <select id="parent_id" name="parent_id">
+        <option value="">— none —</option>
+        {{ range .Organizations }} {{ if ne (print .ID) (print $.Organization.ID) }}
+          <option value="{{ .ID }}"
+                  {{ if eq (print .ID) $.Form.ParentID }}
+                  selected{{ end }}>{{ .Name }}</option>
+        {{ end }} {{ end }}
+      </select>
+      {{ with index .Form.Errors "parent_id" }}
+        <span role="alert">{{ . }}</span>
+      {{ end }}
+    </fieldset>
+    <button type="submit">Save changes</button>
+    <a href="/organizations/{{ .Organization.ID }}">Cancel</a>
+  </form>
+  <form id="delete-form"
+        method="POST"
+        action="/organizations/{{ .Organization.ID }}/delete">
+    <button type="submit">Delete</button>
+  </form>
+  <script nonce="{{ .Nonce }}">
+    document.getElementById('delete-form').addEventListener('submit', function(e) {
+      if (!confirm('Delete {{ .Organization.Name }}? This cannot be undone.')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</article>
+{{ end }}
